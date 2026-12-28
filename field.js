@@ -13,7 +13,7 @@
   const sphere = () => { const u = 2 * R() - 1, a = 6.28318 * R(), r = Math.sqrt(1 - u * u); return [r * Math.cos(a), u, r * Math.sin(a)] }
 
   // Four seams: two rings and a curve on each side.
-  const seam = i => { const j = i % 4, g = 6.28318 * R(), c = Math.cos(g), n = Math.sin(g); if (j === 0) return [0, c, n]; if (j === 1) return [c, 0, n]; const y = .73 * c, x = .5 + .5 * y * y; return [j === 2 ? x : -x, y, Math.sign(n) * Math.sqrt(Math.max(0, 1 - x * x - y * y))] }
+  const seam = i => { const j = i % 4, g = 6.28318 * R(), c = Math.cos(g), n = Math.sin(g); if (j === 0) return [0, c, n]; if (j === 1) return [c, 0, n]; const y = .6813 * c, x = .5 + .5 * y * y; return [j === 2 ? x : -x, y, Math.sign(n) * Math.sqrt(Math.max(0, 1 - x * x - y * y))] }
   const ball = () => make(i => i % 10 < 3 ? [...seam(Math.floor(i / 10)).map(v => v * (1.005 + .012 * R())), I] : [...sphere(), O])
 
   // Baseball: the seam is a closed curve on the sphere, with little stitches crossing it.
