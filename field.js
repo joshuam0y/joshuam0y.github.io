@@ -5,15 +5,16 @@
   if (!gl) return
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
   const small = innerWidth < 821
-  const N = small ? 8000 : 16000
-  let s = 7; const R = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646
+  const N = small ? 12000 : 26000
+  let s = 7; const R = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 }
   const gauss = () => Math.sqrt(-2 * Math.log(R() + 1e-9)) * Math.cos(6.28318 * R())
   const O = [1, .482, .224], I = [.624, .89, .863], S = [.94, .81, .48], D = [.2, .4, .46]
   const make = f => { const p = new Float32Array(N * 3), c = new Float32Array(N * 3); for (let i = 0; i < N; i++) { const [x, y, z, k] = f(i); p.set([x, y, z], i * 3); c.set(k, i * 3) } return { p, c } }
   const sphere = () => { const u = 2 * R() - 1, a = 6.28318 * R(), r = Math.sqrt(1 - u * u); return [r * Math.cos(a), u, r * Math.sin(a)] }
 
-  const seam = ([x, y, z]) => Math.abs(x) < .013 || Math.abs(y) < .013 || Math.abs(Math.abs(x) - .5 - .5 * y * y) < .016
-  const ball = () => make(i => { let p = sphere(); if (i % 10 < 3) while (!seam(p)) p = sphere(); else while (seam(p)) p = sphere(); return [...p, i % 10 < 3 ? I : O] })
+  // Four seams: two rings and a curve on each side.
+  const seam = i => { const j = i % 4, g = 6.28318 * R(), c = Math.cos(g), n = Math.sin(g); if (j === 0) return [0, c, n]; if (j === 1) return [c, 0, n]; const y = .73 * c, x = .5 + .5 * y * y; return [j === 2 ? x : -x, y, Math.sign(n) * Math.sqrt(Math.max(0, 1 - x * x - y * y))] }
+  const ball = () => make(i => i % 10 < 3 ? [...seam(Math.floor(i / 10)).map(v => v * (1.005 + .012 * R())), I] : [...sphere(), O])
 
   // Baseball: the seam is a closed curve on the sphere, with little stitches crossing it.
   const W0 = [.95, .97, .94]
@@ -33,7 +34,7 @@
     const w = AX.map(v => Math.exp(7 * (v[0] * p[0] + v[1] * p[1] + v[2] * p[2]))), T = w.reduce((a, b) => a + b)
     let on = 0, k = 0; w.forEach((v, j) => { if (bits[j] === '1') on += v / T; if (v > w[k]) k = j })
     const rad = .3 + .7 * on, dir = AX[k], hot = bits[k] === '1'
-    return [p[0] * rad, p[1] * rad, p[2] * rad, hot ? TINT[k] : D]
+    return [p[0] * rad, p[1] * rad, p[2] * rad, hot ? TINT[k] : [.34, .6, .64]]
   })
 
   // Half court in feet, drawn from real NBA dimensions.
@@ -113,7 +114,7 @@
   p+=w*sw*vec3(sin(e*91.+t*.4),cos(e*57.+t*.3),sin(e*133.));
   p.xz=mat2(cos(r.x),-sin(r.x),sin(r.x),cos(r.x))*p.xz;p.yz=mat2(cos(r.y),sin(r.y),-sin(r.y),cos(r.y))*p.yz;
   float d=3.6/(3.6-p.z);gl_Position=vec4(p.xy*d*z*v+o,0.,1.);if(p.z>3.)gl_Position=vec4(9.);
-  gl_PointSize=clamp(px*d*(.75+e*.6),1.,9.);c=vec4(mix(ca,cb,k),clamp(.55+p.z*.45,.12,1.)*dim);}`))
+  gl_PointSize=clamp(px*d*(.75+e*.6),1.,9.);c=vec4(mix(ca,cb,k),clamp(.68+p.z*.62,.1,1.)*dim);}`))
   gl.attachShader(P, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec4 c;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(c.rgb,c.a*smoothstep(.5,.32,d));}'))
   gl.linkProgram(P); gl.useProgram(P); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA)
   const U = n => gl.getUniformLocation(P, n), u = {}; for (const n of ['m', 't', 'z', 'px', 'dim', 'sw', 'r', 'o', 'v']) u[n] = U(n)
@@ -147,7 +148,7 @@
     const held = mix(+(A.q[3] > 0), +(B.q[3] > 0), e)
     const w = wide ? Math.min(1, W / H / 1.75) : Math.min(1.1, W / H * 2.1), z = mix(A.z, B.z, e) * w
     gl.uniform1f(u.m, k); gl.uniform1f(u.t, still ? 0 : now / 1000); gl.uniform1f(u.z, z)
-    gl.uniform1f(u.px, (wide ? 2.5 : 1.9) * cv.width / W); gl.uniform1f(u.sw, morph ? morph.swirl : .55); gl.uniform1f(u.dim, mix(A.dim, B.dim, e))
+    gl.uniform1f(u.px, (wide ? 2.9 : 2.1) * cv.width / W); gl.uniform1f(u.sw, morph ? morph.swirl : .55); gl.uniform1f(u.dim, mix(A.dim, B.dim, e))
     // spin is wrapped so shapes that sit still always face forward
     const turn = Math.atan2(Math.sin(spin), Math.cos(spin)) * held
     gl.uniform2f(u.r, mix(A.q[0], B.q[0], e) + turn + mx * .16, mix(A.q[1], B.q[1], e) + tilt * held + my * .1)

@@ -39,12 +39,12 @@ for (const k of ['h', 'a']) $('#' + k).addEventListener('input', e => { $('#' + 
 
 // Well-rounded ball: each side is something real.
 const SIDES = [
-  ['Code', 'Where I started. Five live projects on this page, from a multiplayer game to a baseball simulator.'],
+  ['Code', 'Five live projects on this page, from a multiplayer game to a baseball simulator.'],
   ['AI', 'I put Gemini to work sorting 4,500+ news stories at my co-op and answering questions on my NFL site. My master\'s will be in AI.'],
   ['Basketball', 'I play it, coach it, referee it and build games about it.'],
-  ['Baseball', 'I tested whether hot hitters stay hot. They didn\'t: .232 the next game, against .241 for everyone in between. So I took hot streaks out of my model.'],
-  ['Teaching', 'I helped teach intro data science to 240+ students. Explaining something is how I find out if I really get it.'],
-  ['Business', 'I led a team of 4 interns at a startup and learned to email people who hadn\'t asked to hear from me.'],
+  ['Baseball', 'I tested whether hot hitters stay hot. They didn\'t: .232 the next game, against .241 for hitters on a normal stretch. So I took hot streaks out of my model.'],
+  ['Teaching', 'I helped teach intro data science to 240+ students.'],
+  ['Business', 'I led a team of 4 interns at a startup and reached out to 150+ schools and universities.'],
 ]
 const on = [1, 0, 0, 0, 0, 0]
 $('#sides').innerHTML = SIDES.map(([n], i) => `<button type="button" aria-pressed="${!i}" data-i="${i}">${n}</button>`).join('')
