@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Josh Moy | Data science, sports and games</title>
+<meta name="description" content="Josh Moy is a data science student at Northeastern who builds games and prediction models out of sports data.">
+<meta name="theme-color" content="#0a2027">
+<meta property="og:title" content="Josh Moy">
+<meta property="og:description" content="I turn sports data into games and models people can use.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joshuam0y.github.io/">
+<meta property="og:image" content="https://joshuam0y.github.io/shots/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="mark" href="#hero">Josh Moy</a>
+  <nav aria-label="Main"><a href="#work">Projects</a><a href="#round">Me + AI</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+<section class="scene hero" id="hero" data-shape="ball" data-side="right">
+  <div class="copy">
+    <h1 aria-label="Josh Moy"><span aria-hidden="true" class="stretch">Josh</span><span aria-hidden="true" class="stretch">Moy</span></h1>
+    <p class="lead">I turn sports data into games and models people can use.</p>
+    <p>I study data science at Northeastern, and I'm looking for a Summer 2027 internship.</p>
+    <p class="links"><a class="btn" href="#work">See the projects</a><a href="https://github.com/joshuam0y">GitHub</a><a href="https://www.linkedin.com/in/joshuam0y">LinkedIn</a></p>
+  </div>
+  <p class="hint">Drag the ball to spin it</p>
+</section>
+
+<div id="work"></div>
+<section class="scene" id="starting-five" data-shape="court" data-side="left">
+  <div class="copy">
+    <h2>Starting Five</h2>
+    <p class="lead">You get a budget, bid on NBA players, and the game plays it out to see who wins.</p>
+    <p>I built the multiplayer game, the servers behind it and the simulator, which shoots the way each player really shot. The ratings come from 80 seasons of stats, adjusted for era.</p>
+    <dl class="facts"><div><dt>Seasons of stats</dt><dd>80</dd></div><div><dt>Simulated vs. real NBA averages</dt><dd>within 3%</dd></div></dl>
+    <p class="links"><a class="btn" href="https://playstartingfive.com">Play Starting Five</a><a href="https://github.com/joshuam0y/starting-five">Code</a></p>
+  </div>
+</section>
+
+<section class="scene" id="mantle" data-shape="search" data-side="right">
+  <div class="copy">
+    <h2>NBA Mantle</h2>
+    <p class="lead">Find the mystery player. Every guess tells you how close you are.</p>
+    <p>It started as a guessing game my friends and I played in the car. We used to argue about how close a guess was, so I replaced the arguing with a score built from shared teams, teammates, era and awards.</p>
+    <dl class="facts"><div><dt>Players you can guess</dt><dd>4,400+</dd></div><div><dt>Daily puzzles my test bot solves</dt><dd>70%</dd></div></dl>
+    <p class="links"><a class="btn" href="https://nba-deployment.vercel.app">Play NBA Mantle</a><a href="https://github.com/joshuam0y/NBA-Mantle">Code</a></p>
+  </div>
+</section>
+
+<section class="scene" id="mlb" data-shape="baseball" data-side="left">
+  <div class="copy wide">
+    <h2>MLB Player Props</h2>
+    <p class="lead">Every game gets played 100,000 times before the first pitch.</p>
+    <p>The dashboard runs on MLB's free public stats. Its picks to win were right 55.7% of the time over 890 games. Here's a small version of the idea. Set two teams and run it.</p>
+    <form class="sim" id="sim">
+      <label>Home team, runs per game <output id="ho">4.8</output><input id="h" type="range" min="2.5" max="7" step="0.1" value="4.8"></label>
+      <label>Away team, runs per game <output id="ao">4.2</output><input id="a" type="range" min="2.5" max="7" step="0.1" value="4.2"></label>
+      <button class="btn" type="submit">Play 100,000 games</button>
+      <p class="result" id="res" role="status">Drag the sliders, then play.</p>
+      <svg id="hist" viewBox="0 0 620 190" role="img" aria-label="How many runs each team won by"></svg>
+      <p class="fine">Simplified: it only knows the two averages. The real one also looks at pitchers, lineups and matchups.</p>
+    </form>
+    <p class="links"><a class="btn quiet" href="https://joshuam0y.github.io/mlb-player-props/">Open the dashboard</a><a href="https://github.com/joshuam0y/mlb-player-props">Code</a></p>
+  </div>
+</section>
+
+<section class="scene" id="nfl" data-shape="football" data-side="right">
+  <div class="copy">
+    <h2>Expert NFL Picks</h2>
+    <p class="lead">A live site that sets its own player lines, posts every pick, then grades itself.</p>
+    <p>It updates every hour from live stats and news, and only looks at past weeks, so it can't peek at the answers. I checked 6,669 of its props against DraftKings over 13 weeks.</p>
+    <figure class="err">
+      <figcaption>Average miss on fantasy points (lower is better)</figcaption>
+      <div class="bar"><span>My projections</span><i style="--w:98.98%"></i><b>3.87</b></div>
+      <div class="bar base"><span>Season average</span><i style="--w:100%"></i><b>3.91</b></div>
+      <p class="fine">A small edge. Beating a plain average in football is hard.</p>
+    </figure>
+    <p class="links"><a class="btn" href="https://joshuam0y.github.io/joshua-moy-expert-nfl-picks/">See this week's picks</a><a href="https://github.com/joshuam0y/joshua-moy-expert-nfl-picks">Code</a></p>
+  </div>
+</section>
+
+<section class="scene" id="coop" data-shape="themes" data-side="left">
+  <div class="copy">
+    <h2>Mapping who works on sustainability</h2>
+    <p class="lead">For my co-op at Northeastern I put 506 faculty and staff on one map.</p>
+    <p>The cloud here is the real data: 20 clusters, one per theme, sized by how many people work on it. The biggest is decarbonization, with 248. I also built a news tracker that has collected 4,500+ articles, and a script that pulls New England power data every hour.</p>
+    <figure class="grid">
+      <div id="mix" role="img" aria-label="Of every 100 units of New England electricity, about 57 come from natural gas, 10 from wind, solar and hydro, and 33 from everything else"></div>
+      <figcaption><b>Where 100 units of New England power come from</b><span class="k gas">57 natural gas</span><span class="k ren">about 10 wind, solar and hydro</span><span class="k oth">33 everything else</span></figcaption>
+    </figure>
+    <p class="links"><a class="btn" href="https://joshuam0y.github.io/sustainability-network/">Explore the map</a><a href="https://joshuam0y.github.io/sustainable-ai-weekly-monitor/">News tracker</a></p>
+  </div>
+</section>
+
+<section class="scene" id="round" data-shape="round:100000" data-side="right">
+  <div class="copy">
+    <h2>Getting well-rounded</h2>
+    <p class="lead">AI keeps changing what someone in tech needs to be good at. Being good at one thing won't be enough.</p>
+    <p>So I'm learning the new tools as they come, and working on the parts of me that aren't code. Tap each side to fill in the ball.</p>
+    <div class="sides" id="sides" role="group" aria-label="Sides of me"></div>
+    <p class="say" id="say" role="status"></p>
+  </div>
+</section>
+
+<section class="flat" id="more" data-shape="floor">
+  <h2>Smaller things I've made</h2>
+  <ul class="shots">
+    <li><a href="https://nba-budget-ball.vercel.app"><img src="shots/budgetball.jpg" alt="NBA Budget Ball" width="960" height="600" loading="lazy"><h3>NBA Budget Ball</h3><p>Build a champion without going broke.</p></a></li>
+    <li><a href="https://lyricless.vercel.app"><img src="shots/lyricless.jpg" alt="Lyricless" width="960" height="600" loading="lazy"><h3>Lyricless</h3><p>Two songs, one word. Which one says it more?</p></a></li>
+    <li><a href="https://clout-tycoon.vercel.app"><img src="shots/clout.jpg" alt="Clout Tycoon" width="960" height="600" loading="lazy"><h3>Clout Tycoon</h3><p>An idle game about running an influencer agency.</p></a></li>
+    <li><a href="https://prodmeapp.vercel.app/"><img src="shots/prodlink.jpg" alt="prodLink" width="960" height="600" loading="lazy"><h3>prodLink</h3><p>Helps artists, producers and DJs find each other.</p></a></li>
+  </ul>
+</section>
+
+<section class="flat" id="experience" data-shape="floor">
+  <h2>Experience</h2>
+  <p class="lead">Bars are drawn to scale. Tap a job to read more.</p>
+  <div class="years" id="years" aria-hidden="true"></div>
+  <div id="jobs"></div>
+</section>
+
+<section class="flat" id="about" data-shape="floor">
+  <h2>About me</h2>
+  <div class="about">
+    <div>
+      <p class="lead">I've been obsessed with the stats of the sports I play and watch since I was a kid.</p>
+      <p>I grew up near Boston, so it's the Celtics, Patriots and Red Sox. I started college studying economics at USC, found out the numbers were my favorite part, and moved to Northeastern for data science.</p>
+      <p>Away from the laptop I coach youth basketball with the Boston Hurricanes and referee intramural basketball and flag football.</p>
+    </div>
+    <dl class="edu">
+      <div><dt>B.S. Data Science</dt><dd>Northeastern, May 2028</dd></div>
+      <div><dt>M.S. Artificial Intelligence</dt><dd>Northeastern PlusOne, machine learning, May 2029</dd></div>
+      <div><dt>I build with</dt><dd>Python, SQL, JavaScript, C++, React, Flask, scikit-learn, pandas, D3.js, PostgreSQL</dd></div>
+      <div><dt>Learning now</dt><dd>PyTorch, AWS, Snowflake, MySQL</dd></div>
+    </dl>
+  </div>
+  <div id="gallery" class="gallery" hidden></div>
+</section>
+
+<section class="scene end" id="contact" data-shape="portrait" data-side="right">
+  <div class="copy">
+    <h2>Let's talk</h2>
+    <p class="lead">I'm open to Summer and Fall 2027 internships in data science, software and sports analytics, anywhere in the U.S.</p>
+    <p class="links"><a class="btn" href="https://www.linkedin.com/in/joshuam0y">Message me on LinkedIn</a><a href="https://github.com/joshuam0y">GitHub</a></p>
+  </div>
+</section>
+</main>
+<script src="config.js?v=2"></script>
+<script src="field.js?v=2"></script>
+<script src="main.js?v=2"></script>
+</body>
+</html>
