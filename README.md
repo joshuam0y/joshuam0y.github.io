@@ -1,5 +1,5 @@
 # joshuam0y.github.io
 
-My personal site: https://joshuam0y.github.io
+My site is at https://joshuamoy.com (code: https://github.com/joshuam0y/joshuamoy.com). This page forwards there.
 
-Plain HTML, CSS and JavaScript with a hand-written WebGL particle field (`field.js`). To add photos, put them in `photos/` and list them in `config.js`.
+Never add a custom domain to this repo: it would move every project page and lose saved browser data.
