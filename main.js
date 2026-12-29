@@ -71,7 +71,7 @@ const JOBS = [
   ['Marketing Intern', 'Luxe Grillz, Los Angeles', 'Dec 2023 to Mar 2024', m(2023, 11), m(2024, 3), 'Emailed 200+ possible clients for a custom grillz business, which led to 10 bookings, and wrote 7 published articles.'],
   ['Front of House', 'Ginger Exchange, Watertown', 'Jan to Jul 2023', m(2023, 0), m(2023, 7), 'Took orders in person and by phone, ran the register, and worked with the kitchen to get food out faster.'],
   ['Store Associate', 'Shaw\'s Supermarkets, Belmont', 'Jun to Sep 2022', m(2022, 5), m(2022, 9), 'Stocked shelves and coolers, kept the aisles neat and helped customers.'],
-  ['Volunteer Assistant Coach', 'Boston Hurricanes youth basketball', 'Sep 2019 to now', m(2019, 8), Y1, 'Help run free clinics in Malden, Quincy and Chinatown, coach players ages 10 to 18, and help organize 1 to 3 tournaments a year. Coaching since 2021.'],
+  ['Volunteer Assistant Coach', 'Boston Hurricanes youth basketball', 'clinics since Sep 2019, coaching since 2021', m(2019, 8), Y1, 'Help run free clinics in Malden, Quincy and Chinatown, coach players ages 10 to 18, and help organize 1 to 3 tournaments a year.'],
 ]
 const pc = y => (y - Y0) / (Y1 - Y0) * 100
 $('#years').innerHTML = [2020, 2022, 2024, 2026].map(y => `<span style="left:${pc(y)}%">${y}</span>`).join('')
