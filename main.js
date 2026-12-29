@@ -57,25 +57,28 @@ $('#sides').addEventListener('click', e => {
   if (window.FIELD) FIELD.set($('#round'), 'round:' + on.join(''), .06)
 })
 
-// Experience: [title, place, dates, start, end, details]. Dates are decimal years; the bar marks the full months worked.
-const Y0 = 2019.5, Y1 = 2027, m = (y, mo) => y + mo / 12
+// Experience map: [lane, short label, title, place, dates, start, end, details]. Dates are decimal years.
+const Y0 = 2022, Y1 = 2027, m = (y, mo) => y + mo / 12
+const LANES = ['Data and AI', 'Sports', 'Business and media', 'Retail and food']
 const JOBS = [
-  ['AI Research Assistant Co-op', 'Northeastern Sustainability Incubator', 'Jun to Dec 2026', m(2026, 5), m(2026, 12), 'Built data tools for the university\'s sustainability office: a public map of 506 faculty and staff, a map of 7,800+ courses, an hourly news tracker, and a model trained on about 5,000 courses that suggests sustainability labels for staff to check.'],
-  ['Teaching Assistant, Foundations of Data Science', 'Khoury College, Northeastern', 'Jan to May 2026', m(2026, 0), m(2026, 5), 'Taught, graded and proctored for 240+ students across 3 sections, covering Python and linear algebra.'],
-  ['Intramural Sports Official', 'Northeastern', 'May 2025 to now', m(2025, 4), Y1, 'Referee basketball and flag football, make the calls in real time, and keep games running.'],
-  ['Footwear Operations Associate', 'DICK\'S Sporting Goods, Boston', 'Jun 2025 to Apr 2026', m(2025, 5), m(2026, 4), 'Kept the shoe wall and the back room stocked, helped people find the right pair, and unloaded shipments.'],
-  ['Tournament Organizer, Money Run Classic', 'Jomo Hoops, Watertown', 'Spring 2026', m(2026, 2), m(2026, 5), 'Planned a 16-team 3v3 basketball fundraiser: the court, sponsors, budget, prizes, staff and rules. All 16 paid spots sold out. The day itself was rained out.'],
-  ['Founder and Content Creator', 'Jomo Hoops', 'Jul 2024 to Jul 2025, with a few posts since', m(2024, 6), m(2025, 7), 'Started and ran a basketball page on Instagram, TikTok and YouTube: 50 million+ views, about 20,000 followers, and paid deals with Ballogy, HoopFuel and Taller.'],
-  ['Business Development Intern', 'Growth Street', 'Jun to Aug 2024', m(2024, 5), m(2024, 8), 'Researched 700 possible school and university clients, reached out to 150+, and led a team of 4 interns at an early-stage startup.'],
-  ['Recreational Sports Production Manager', 'Trojan Event Services, USC', 'Dec 2023 to May 2024', m(2023, 11), m(2024, 5), 'Scheduled 330+ events on USC\'s courts and fields for 800 clients, and helped run 5 special events.'],
-  ['Marketing Intern', 'Luxe Grillz, Los Angeles', 'Dec 2023 to Mar 2024', m(2023, 11), m(2024, 3), 'Emailed 200+ possible clients for a custom grillz business, which led to 10 bookings, and wrote 7 published articles.'],
-  ['Front of House', 'Ginger Exchange, Watertown', 'Jan to Jul 2023', m(2023, 0), m(2023, 7), 'Took orders in person and by phone, ran the register, and worked with the kitchen to get food out faster.'],
-  ['Store Associate', 'Shaw\'s Supermarkets, Belmont', 'Jun to Sep 2022', m(2022, 5), m(2022, 9), 'Stocked shelves and coolers, kept the aisles neat and helped customers.'],
-  ['Volunteer Assistant Coach', 'Boston Hurricanes youth basketball', 'clinics since Sep 2019, coaching since 2021', m(2019, 8), Y1, 'Help run free clinics in Malden, Quincy and Chinatown, coach players ages 10 to 18, and help organize 1 to 3 tournaments a year.'],
+  [0, 'Research co-op', 'AI Research Assistant Co-op', 'Northeastern Sustainability Incubator', 'Jun to Dec 2026', m(2026, 5), m(2026, 12), 'Built data tools for the university\'s sustainability office: a public map of 506 faculty and staff, a map of 7,800+ courses, an hourly news tracker, and a model trained on about 5,000 courses that suggests sustainability labels for staff to check.'],
+  [0, 'Teaching assistant', 'Teaching Assistant, Foundations of Data Science', 'Khoury College, Northeastern', 'Jan to May 2026', m(2026, 0), m(2026, 5), 'Taught, graded and proctored for 240+ students across 3 sections, covering Python and linear algebra.'],
+  [1, 'Referee', 'Intramural Sports Official', 'Northeastern', 'May 2025 to now', m(2025, 4), Y1, 'Referee basketball and flag football, make the calls in real time, and keep games running.'],
+  [1, 'USC sports events', 'Recreational Sports Production Manager', 'Trojan Event Services, USC', 'Dec 2023 to May 2024', m(2023, 11), m(2024, 5), 'Scheduled 330+ events on USC\'s courts and fields for 800 clients, and helped run 5 special events.'],
+  [1, 'Boston Hurricanes', 'Volunteer Assistant Coach', 'Boston Hurricanes youth basketball', 'clinics since Sep 2019, coaching since 2021', m(2019, 8), Y1, 'Help run free clinics in Malden, Quincy and Chinatown, coach players ages 10 to 18, and help organize 1 to 3 tournaments a year.'],
+  [2, 'Jomo Hoops', 'Founder and Content Creator', 'Jomo Hoops', 'Jul 2024 to Jul 2025, with a few posts since', m(2024, 6), m(2025, 7), 'Started and ran a basketball page on Instagram, TikTok and YouTube: 50 million+ views, about 20,000 followers, and paid deals with Ballogy, HoopFuel and Taller.'],
+  [2, 'Growth Street', 'Business Development Intern', 'Growth Street', 'Jun to Aug 2024', m(2024, 5), m(2024, 8), 'Researched 700 possible school and university clients, reached out to 150+, and led a team of 4 interns at an early-stage startup.'],
+  [2, 'Luxe Grillz', 'Marketing Intern', 'Luxe Grillz, Los Angeles', 'Dec 2023 to Mar 2024', m(2023, 11), m(2024, 3), 'Emailed 200+ possible clients for a custom grillz business, which led to 10 bookings, and wrote 7 published articles.'],
+  [3, 'DICK\'S', 'Footwear Operations Associate', 'DICK\'S Sporting Goods, Boston', 'Jun 2025 to Apr 2026', m(2025, 5), m(2026, 4), 'Kept the shoe wall and the back room stocked, helped people find the right pair, and unloaded shipments.'],
+  [3, 'Ginger Exchange', 'Front of House', 'Ginger Exchange, Watertown', 'Jan to Jul 2023', m(2023, 0), m(2023, 7), 'Took orders in person and by phone, ran the register, and worked with the kitchen to get food out faster.'],
+  [3, 'Shaw\'s', 'Store Associate', 'Shaw\'s Supermarkets, Belmont', 'Jun to Sep 2022', m(2022, 5), m(2022, 9), 'Stocked shelves and coolers, kept the aisles neat and helped customers.'],
 ]
-const pc = y => (y - Y0) / (Y1 - Y0) * 100
-$('#years').innerHTML = [2020, 2022, 2024, 2026].map(y => `<span style="left:${pc(y)}%">${y}</span>`).join('')
-$('#jobs').innerHTML = JOBS.map(([t, p, d, a, b, x], i) => `<details${i ? '' : ' open'}><summary><div><h3>${t}</h3><small>${p}, ${d}</small></div><div class="track"><i style="left:${pc(a)}%;width:${pc(b) - pc(a)}%"></i></div></summary><p><span>${x}</span></p></details>`).join('')
+const pc = y => (Math.max(Y0, y) - Y0) / (Y1 - Y0) * 100
+$('#chart').innerHTML = `<div class="yrs" aria-hidden="true">${[2022, 2023, 2024, 2025, 2026].map(y => `<span style="left:${pc(y)}%">${y}</span>`).join('')}</div>` +
+  LANES.map((n, l) => `<div class="lane l${l}"><h3>${n}</h3>${JOBS.map((j, i) => j[0] !== l ? '' : `<button type="button" data-i="${i}" aria-label="${j[2]}, ${j[3]}, ${j[4]}"><i style="left:${pc(j[5])}%;width:${pc(j[6]) - pc(j[5])}%"${j[5] < Y0 ? ' class="early"' : ''}></i><span style="${j[5] < Y0 ? 'left:14px' : pc(j[5]) > 45 ? `right:${100 - pc(j[5])}%` : `left:${pc(j[6])}%`}"${j[5] < Y0 ? ' class="in"' : ''}>${j[1]}${j[5] < Y0 ? ', since 2019' : ''}</span></button>`).join('')}</div>`).join('')
+const show = i => { const [l, , t, p, d, , , x] = JOBS[i]; $('#job').className = 'job l' + l; $('#job').innerHTML = `<small>${LANES[l]}</small><h3>${t}</h3><p class="where">${p}<br>${d}</p><p>${x}</p>`; for (const b of document.querySelectorAll('#chart button')) b.setAttribute('aria-pressed', +b.dataset.i === i) }
+$('#chart').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i) })
+show(0)
 
 // Photos
 if (SITE.PHOTOS.length) { const g = $('#gallery'); g.hidden = false; for (const { src, text } of SITE.PHOTOS) { const f = document.createElement('figure'), im = new Image(), c = document.createElement('figcaption'); im.src = src; im.alt = text; im.loading = 'lazy'; c.textContent = text; f.append(im, c); g.append(f) } }
