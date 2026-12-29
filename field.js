@@ -102,7 +102,31 @@
   }
   const initials = () => fromPixels((x, W, H) => { x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '900 150px Anybody, sans-serif'; x.fillText('JM', W / 2, H / 2, W * .96) })
 
-  const makers = { ball, baseball, court, search, games, football, themes, floor, portrait: initials }, cache = {}
+  // A phone mid-swing: its outline, a glowing screen, and the path it just took.
+  const phone = () => make(i => {
+    const turn = (x, y, g) => [x * Math.cos(g) - y * Math.sin(g), x * Math.sin(g) + y * Math.cos(g)]
+    if (i % 10 < 3) { const g = -.5 - 2.1 * R(), r = 1.12 + gauss() * .02 + (i % 3) * .1, f = 1 - (-.5 - g) / 2.1; return [r * Math.sin(-g) - .62, r * Math.cos(g) * .9 + .1, gauss() * .02, R() < f ? O : D] }
+    const w = .36, h = .74, edge = i % 10 < 7; let x, y
+    if (edge) { const t = R() * (4 * (w + h)); [x, y] = t < 2 * w ? [t - w, h] : t < 4 * w ? [t - 3 * w, -h] : t < 4 * w + 2 * h ? [w, t - 4 * w - h] : [-w, t - 4 * w - 3 * h]; const k = 1 - .1 * Math.max(0, Math.abs(x) / w + Math.abs(y) / h - 1.8) * 5; x *= k; y *= k }
+    else { x = (2 * R() - 1) * w * .82; y = (2 * R() - 1) * h * .84 }
+    const [a, b] = turn(x, y, .38); return [a, b, (edge ? (R() - .5) * .14 : .08), edge ? I : S]
+  })
+
+  // A play button.
+  const play = () => make(i => {
+    if (i % 5 < 2) { const g = 6.283 * R(), r = .92 + gauss() * .012; return [r * Math.cos(g), r * Math.sin(g), (R() - .5) * .12, I] }
+    let a = R(), b = R(); if (a + b > 1) { a = 1 - a; b = 1 - b }
+    return [-.3 + .82 * a, .48 - .96 * b - .48 * a, (R() - .5) * .26, O]
+  })
+
+  // A hurricane from above: arms winding into a calm eye.
+  const hurricane = () => make(i => {
+    const u = Math.sqrt(R()), r = .13 + .98 * u, arm = i % 4, stray = i % 7 === 0
+    const g = stray ? 6.283 * R() : arm * 1.5708 + 3.4 * Math.log(r / .13) * .62 + gauss() * (.1 + .16 * u)
+    return [r * Math.cos(g), gauss() * .035 * (1.4 - u) + .14 * (1 - u), r * Math.sin(g), stray ? D : u < .3 ? S : arm % 2 ? I : O]
+  })
+
+  const makers = { ball, phone, play, hurricane, baseball, court, search, games, football, themes, floor, portrait: initials }, cache = {}
   const shape = n => cache[n] || (cache[n] = n.startsWith('round') ? round(n.slice(6)) : makers[n]())
   if (window.SITE && SITE.FACE) { const im = new Image(); im.onload = () => { cache.portrait = fromPixels((x, W, H) => { const k = Math.max(W / im.width, H / im.height); x.drawImage(im, (W - im.width * k) / 2, (H - im.height * k) / 2, im.width * k, im.height * k) }, true); up = ''; ask() }; im.src = SITE.FACE }
   else document.fonts && document.fonts.load('900 150px Anybody').then(() => { delete cache.portrait; up = ''; ask() }).catch(() => {})
@@ -123,7 +147,7 @@
   put('e', Float32Array.from({ length: N }, R))
 
   // Resting tilt for each shape: [yaw, pitch, size, spin speed]
-  const pose = { baseball: [.4, .25, .8, .22], round: [.55, .3, .8, .2], ball: [.5, .3, .8, .22], court: [.5, .5, .82, .06], search: [0, .75, .74, .16], games: [-.35, .12, .8, 0], football: [.5, .3, .74, .25], themes: [.2, .12, .8, .12], floor: [0, .1, 1, 0], portrait: [-.12, 0, .74, 0] }
+  const pose = { phone: [-.25, .08, .78, 0], play: [-.3, .1, .74, 0], hurricane: [.2, .85, .7, .5], baseball: [.4, .25, .8, .22], round: [.55, .3, .8, .2], ball: [.5, .3, .8, .22], court: [.5, .5, .82, .06], search: [0, .75, .74, .16], games: [-.35, .12, .8, 0], football: [.5, .3, .74, .25], themes: [.2, .12, .8, .12], floor: [0, .1, 1, 0], portrait: [-.12, 0, .74, 0] }
   const secs = [...document.querySelectorAll('[data-shape]')]
   let W, H, up = '', spin = 0, vel = 0, tilt = 0, last = 0, mx = 0, my = 0, req = 0, wide
   const size = () => { W = innerWidth; H = cv.clientHeight; wide = W > 820; const d = Math.min(devicePixelRatio || 1, 2); cv.width = W * d; cv.height = H * d; gl.viewport(0, 0, cv.width, cv.height); ask() }

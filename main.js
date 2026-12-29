@@ -39,12 +39,12 @@ for (const k of ['h', 'a']) $('#' + k).addEventListener('input', e => { $('#' + 
 
 // Well-rounded ball: each side is something real.
 const SIDES = [
-  ['Code', 'Five live projects on this page, from a multiplayer game to a baseball simulator.'],
+  ['Code', 'The games and models on this page are live, from an NBA auction game to a baseball simulator.'],
   ['AI', 'I put Gemini to work sorting 4,500+ news stories at my co-op and answering questions on my NFL site. My master\'s will be in AI.'],
   ['Basketball', 'I play it, coach it, referee it and build games about it.'],
   ['Baseball', 'I tested whether hot hitters stay hot. They didn\'t: .232 the next game, against .241 for hitters on a normal stretch. So I took hot streaks out of my model.'],
   ['Teaching', 'I helped teach intro data science to 240+ students.'],
-  ['Business', 'I led a team of 4 interns at a startup and reached out to 150+ schools and universities.'],
+  ['Business', 'I grew a basketball page to 50 million+ views and got paid brand deals from it. Before that I led a team of 4 interns at a startup.'],
 ]
 const on = [1, 0, 0, 0, 0, 0]
 $('#sides').innerHTML = SIDES.map(([n], i) => `<button type="button" aria-pressed="${!i}" data-i="${i}">${n}</button>`).join('')
@@ -63,8 +63,14 @@ const JOBS = [
   ['AI Research Assistant Co-op', 'Northeastern Sustainability Incubator', 'Jun to Dec 2026', m(2026, 5), m(2026, 12), 'Built data tools for the university\'s sustainability office: a public map of 506 faculty and staff, a map of 7,800+ courses, an hourly news tracker, and a model trained on about 5,000 courses that suggests sustainability labels for staff to check.'],
   ['Teaching Assistant, Foundations of Data Science', 'Khoury College, Northeastern', 'Jan to May 2026', m(2026, 0), m(2026, 5), 'Taught, graded and proctored for 240+ students across 3 sections, covering Python and linear algebra.'],
   ['Intramural Sports Official', 'Northeastern', 'May 2025 to now', m(2025, 4), Y1, 'Referee basketball and flag football, make the calls in real time, and keep games running.'],
+  ['Footwear Operations Associate', 'DICK\'S Sporting Goods, Boston', 'Jun 2025 to Apr 2026', m(2025, 5), m(2026, 4), 'Kept the shoe wall and the back room stocked, helped people find the right pair, and unloaded shipments.'],
+  ['Tournament Organizer, Money Run Classic', 'Jomo Hoops, Watertown', 'Spring 2026', m(2026, 2), m(2026, 5), 'Planned a 16-team 3v3 basketball fundraiser: the court, sponsors, budget, prizes, staff and rules. All 16 paid spots sold out. The day itself was rained out.'],
+  ['Founder and Content Creator', 'Jomo Hoops', 'Jul 2024 to Jul 2025, with a few posts since', m(2024, 6), m(2025, 7), 'Started and ran a basketball page on Instagram, TikTok and YouTube: 50 million+ views, about 20,000 followers, and paid deals with Ballogy, HoopFuel and Taller.'],
   ['Business Development Intern', 'Growth Street', 'Jun to Aug 2024', m(2024, 5), m(2024, 8), 'Researched 700 possible school and university clients, reached out to 150+, and led a team of 4 interns at an early-stage startup.'],
   ['Recreational Sports Production Manager', 'Trojan Event Services, USC', 'Dec 2023 to May 2024', m(2023, 11), m(2024, 5), 'Scheduled 330+ events on USC\'s courts and fields for 800 clients, and helped run 5 special events.'],
+  ['Marketing Intern', 'Luxe Grillz, Los Angeles', 'Dec 2023 to Mar 2024', m(2023, 11), m(2024, 3), 'Emailed 200+ possible clients for a custom grillz business, which led to 10 bookings, and wrote 7 published articles.'],
+  ['Front of House', 'Ginger Exchange, Watertown', 'Jan to Jul 2023', m(2023, 0), m(2023, 7), 'Took orders in person and by phone, ran the register, and worked with the kitchen to get food out faster.'],
+  ['Store Associate', 'Shaw\'s Supermarkets, Belmont', 'Jun to Sep 2022', m(2022, 5), m(2022, 9), 'Stocked shelves and coolers, kept the aisles neat and helped customers.'],
   ['Volunteer Assistant Coach', 'Boston Hurricanes youth basketball', 'Sep 2019 to now', m(2019, 8), Y1, 'Help run free clinics in Malden, Quincy and Chinatown, coach players ages 10 to 18, and help organize 1 to 3 tournaments a year. Coaching since 2021.'],
 ]
 const pc = y => (y - Y0) / (Y1 - Y0) * 100
@@ -73,3 +79,11 @@ $('#jobs').innerHTML = JOBS.map(([t, p, d, a, b, x], i) => `<details${i ? '' : '
 
 // Photos
 if (SITE.PHOTOS.length) { const g = $('#gallery'); g.hidden = false; for (const { src, text } of SITE.PHOTOS) { const f = document.createElement('figure'), im = new Image(), c = document.createElement('figcaption'); im.src = src; im.alt = text; im.loading = 'lazy'; c.textContent = text; f.append(im, c); g.append(f) } }
+
+
+// The gameplay clip loads and plays only while it is on screen.
+const clip = $('.clip')
+if (clip) {
+  if (calm) clip.controls = true
+  else new IntersectionObserver(([e]) => { if (e.isIntersecting) clip.play().catch(() => { clip.controls = true }); else clip.pause() }, { threshold: .3 }).observe(clip)
+}

@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
@@ -24,7 +24,7 @@
 
 <header class="top">
   <a class="mark" href="#hero">Josh Moy</a>
-  <nav aria-label="Main"><a href="#work">Projects</a><a href="#round">Me + AI</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#work">Projects</a><a href="#jomo">Hoops</a><a href="#round" class="big">Me + AI</a><a href="#experience">Experience</a><a href="#about" class="big">About</a><a href="#contact">Contact</a></nav>
 </header>
 
 <main>
@@ -46,6 +46,27 @@
     <p>I built the multiplayer game, the servers behind it and the simulator, which shoots the way each player really shot. The ratings come from 80 seasons of stats, adjusted for era.</p>
     <dl class="facts"><div><dt>Seasons of stats</dt><dd>80</dd></div><div><dt>Simulated vs. real NBA averages</dt><dd>within 3%</dd></div></dl>
     <p class="links"><a class="btn" href="https://playstartingfive.com">Play Starting Five</a><a href="https://github.com/joshuam0y/starting-five">Code</a></p>
+  </div>
+</section>
+
+<section class="scene" id="jomo" data-shape="play" data-side="right">
+  <div class="copy">
+    <h2>Jomo Hoops</h2>
+    <p class="lead">I started a basketball page in July 2024. It has passed 50 million views.</p>
+    <p>I posted hooping clips, tutorials and skits daily or weekly for a year. I tracked reach, followers and posts in a spreadsheet every week and changed my plan based on what the numbers said. It led to paid deals with Ballogy, HoopFuel and Taller.</p>
+    <dl class="facts"><div><dt>Views on my biggest reel</dt><dd>17.7M</dd></div><div><dt>Followers across platforms</dt><dd>~20,000</dd></div></dl>
+    <p>In spring 2026 I also set up the Money Run Classic, a 16-team 3v3 fundraiser. All 16 paid spots sold out. Then the day got rained out.</p>
+    <p class="links"><a class="btn" href="https://www.instagram.com/jomohoops/">Watch on Instagram</a><a href="https://www.tiktok.com/@jomohoops">TikTok</a><a href="https://www.youtube.com/@jomohoops">YouTube</a></p>
+  </div>
+</section>
+
+<section class="scene" id="hurricanes" data-shape="hurricane" data-side="left">
+  <div class="copy">
+    <h2>Boston Hurricanes</h2>
+    <p class="lead">I grew up playing in this Asian American youth basketball program. Now I coach in it.</p>
+    <p>When the program restarted in 2021, I took on a group of 13- to 15-year-olds. Over the season they started playing as a team, became close friends, won more games, and came back the next year. That's what I'm most proud of.</p>
+    <p>I coach players ages 10 to 18, help organize tournaments, and help run free clinics in Malden, Quincy and Chinatown.</p>
+    <dl class="facts"><div><dt>Helping at clinics since</dt><dd>2019</dd></div><div><dt>Coaching since</dt><dd>2021</dd></div></dl>
   </div>
 </section>
 
@@ -91,7 +112,18 @@
   </div>
 </section>
 
-<section class="scene" id="coop" data-shape="themes" data-side="left">
+<section class="scene" id="pocket" data-shape="phone" data-side="left">
+  <div class="copy wide">
+    <h2>Pocket Sports</h2>
+    <p class="lead">Your phone is the club, the racket, the bat and the ball. Your computer is the screen.</p>
+    <video class="clip" src="shots/pocket.mp4" poster="shots/pocket.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Gameplay: a golf shot, a bowling roll and a tennis rally"></video>
+    <p>Friends scan a code, make a character and swing. It has golf, tennis, pickleball, badminton, table tennis, baseball and bowling, on one screen or online.</p>
+    <p>The idea and the design are mine. I tested it on my own phone, which is how I caught the lag and the swings that didn't count. A team of AI agents wrote the code while I decided what to build and what to fix, and I'm still learning how all of it works.</p>
+    <p class="links"><a class="btn" href="https://joshuam0y.github.io/phone-sports/">Play Pocket Sports</a><a href="https://github.com/joshuam0y/phone-sports">Code</a></p>
+  </div>
+</section>
+
+<section class="scene" id="coop" data-shape="themes" data-side="right">
   <div class="copy">
     <h2>Mapping who works on sustainability</h2>
     <p class="lead">For my co-op at Northeastern I put 506 faculty and staff on one map.</p>
@@ -104,7 +136,7 @@
   </div>
 </section>
 
-<section class="scene" id="round" data-shape="round:100000" data-side="right">
+<section class="scene" id="round" data-shape="round:100000" data-side="left">
   <div class="copy">
     <h2>Getting well-rounded</h2>
     <p class="lead">AI keeps changing what someone in tech needs to be good at. Being good at one thing won't be enough.</p>
@@ -127,7 +159,7 @@
 
 <section class="flat" id="experience" data-shape="floor">
   <h2>Experience</h2>
-  <p class="lead">Bars are drawn to scale. Tap a job to read more.</p>
+  <p class="lead">Every job I've had, from research to stocking shelves. Bars are drawn to scale. Tap one to read more.</p>
   <div class="years" id="years" aria-hidden="true"></div>
   <div id="jobs"></div>
 </section>
@@ -138,7 +170,7 @@
     <div>
       <p class="lead">I've been obsessed with the stats of the sports I play and watch since I was a kid.</p>
       <p>I grew up near Boston, so it's the Celtics, Patriots and Red Sox. I started college studying economics at USC, found out the numbers were my favorite part, and moved to Northeastern for data science.</p>
-      <p>Away from the laptop I coach youth basketball with the Boston Hurricanes and referee intramural basketball and flag football.</p>
+      <p>Away from the laptop I coach youth basketball, post a hooping video now and then, and referee intramural basketball and flag football. I'm also learning guitar.</p>
     </div>
     <dl class="edu">
       <div><dt>B.S. Data Science</dt><dd>Northeastern, May 2028</dd></div>
@@ -154,12 +186,13 @@
   <div class="copy">
     <h2>Let's talk</h2>
     <p class="lead">I'm open to Summer and Fall 2027 internships in data science, software and sports analytics, anywhere in the U.S.</p>
-    <p class="links"><a class="btn" href="https://www.linkedin.com/in/joshuam0y">Message me on LinkedIn</a><a href="https://github.com/joshuam0y">GitHub</a></p>
+    <p class="reach"><a href="mailto:moy.jos@northeastern.edu">moy.jos@northeastern.edu</a><a href="tel:+17812233544">781-223-3544</a></p>
+    <p class="links"><a class="btn" href="mailto:moy.jos@northeastern.edu">Email me</a><a href="https://www.linkedin.com/in/joshuam0y">LinkedIn</a><a href="https://github.com/joshuam0y">GitHub</a></p>
   </div>
 </section>
 </main>
-<script src="config.js?v=4"></script>
-<script src="field.js?v=4"></script>
-<script src="main.js?v=4"></script>
+<script src="config.js?v=5"></script>
+<script src="field.js?v=5"></script>
+<script src="main.js?v=5"></script>
 </body>
 </html>
