@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
@@ -33,13 +33,24 @@
     <h1 aria-label="Josh Moy"><span aria-hidden="true" class="stretch">Josh</span><span aria-hidden="true" class="stretch">Moy</span></h1>
     <p class="lead">I turn sports data into games and models people can use.</p>
     <p>I study data science at Northeastern, and I'm looking for a Summer or Fall 2027 internship or co-op.</p>
-    <p class="links"><a class="btn" href="#work">See the projects</a><a href="Joshua_Moy_Resume.pdf">Resume</a><a href="https://github.com/joshuam0y">GitHub</a><a href="https://www.linkedin.com/in/joshuam0y">LinkedIn</a></p>
+    <p class="links"><a class="btn" href="https://joshuam0y.github.io/phone-sports/">Play Pocket Sports</a><a href="Joshua_Moy_Resume.pdf">Resume</a><a href="https://github.com/joshuam0y">GitHub</a><a href="https://www.linkedin.com/in/joshuam0y">LinkedIn</a></p>
   </div>
   <p class="hint">Drag the ball to spin it</p>
 </section>
 
 <div id="work"></div>
-<section class="scene" id="starting-five" data-shape="court" data-side="left">
+<section class="scene" id="pocket" data-shape="phone" data-side="left">
+  <div class="copy wide">
+    <h2>Pocket Sports</h2>
+    <p class="lead">Your phone is the club, the racket, the bat and the ball. Your computer is the screen.</p>
+    <video class="clip" src="shots/pocket.mp4" poster="shots/pocket.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Gameplay: a golf shot, a bowling roll and a tennis rally"></video>
+    <p>I loved Wii Sports growing up. Then I realized we don't need a console or extra controllers anymore, because the phones we already have are good enough. Friends scan a code, make a character and swing. It has golf, tennis, pickleball, badminton, table tennis, baseball, bowling, basketball, darts, boxing and archery, on one screen or online.</p>
+    <p>This is the project I'm most proud of. The idea and the design are mine. I tested it on my own phone, which is how I caught the lag and the swings that didn't count. A team of AI agents wrote the code while I decided what to build and what to fix, and I'm still learning how all of it works.</p>
+    <p class="links"><a class="btn" href="https://joshuam0y.github.io/phone-sports/">Play Pocket Sports</a><a href="https://github.com/joshuam0y/phone-sports">Code</a></p>
+  </div>
+</section>
+
+<section class="scene" id="starting-five" data-shape="court" data-side="right">
   <div class="copy">
     <h2>Starting Five</h2>
     <p class="lead">You get a budget, bid on NBA players, and the game plays it out to see who wins.</p>
@@ -49,7 +60,7 @@
   </div>
 </section>
 
-<section class="scene" id="jomo" data-shape="play" data-side="right">
+<section class="scene" id="jomo" data-shape="play" data-side="left">
   <div class="copy">
     <h2>Jomo Hoops</h2>
     <p class="lead">I started a basketball page in July 2024. It has passed 50 million views.</p>
@@ -60,7 +71,7 @@
   </div>
 </section>
 
-<section class="scene" id="hurricanes" data-shape="hurricane" data-side="left">
+<section class="scene" id="hurricanes" data-shape="hurricane" data-side="right">
   <div class="copy">
     <h2>Boston Hurricanes</h2>
     <p class="lead">I grew up playing in this Asian American youth basketball program. Now I coach in it.</p>
@@ -70,7 +81,7 @@
   </div>
 </section>
 
-<section class="scene" id="mantle" data-shape="search" data-side="right">
+<section class="scene" id="mantle" data-shape="search" data-side="left">
   <div class="copy">
     <h2>NBA Mantle</h2>
     <p class="lead">Find the mystery player. Every guess tells you how close you are.</p>
@@ -80,7 +91,7 @@
   </div>
 </section>
 
-<section class="scene" id="mlb" data-shape="baseball" data-side="left">
+<section class="scene" id="mlb" data-shape="baseball" data-side="right">
   <div class="copy wide">
     <h2>MLB Player Props</h2>
     <p class="lead">Every game gets played 100,000 times before the first pitch.</p>
@@ -97,7 +108,7 @@
   </div>
 </section>
 
-<section class="scene" id="nfl" data-shape="football" data-side="right">
+<section class="scene" id="nfl" data-shape="football" data-side="left">
   <div class="copy">
     <h2>Expert NFL Picks</h2>
     <p class="lead">A live site that sets its own player lines, posts every pick, then grades itself.</p>
@@ -109,17 +120,6 @@
       <p class="fine">A small edge. Beating a plain average in football is hard.</p>
     </figure>
     <p class="links"><a class="btn" href="https://joshuam0y.github.io/joshua-moy-expert-nfl-picks/">See this week's picks</a><a href="https://github.com/joshuam0y/joshua-moy-expert-nfl-picks">Code</a></p>
-  </div>
-</section>
-
-<section class="scene" id="pocket" data-shape="phone" data-side="left">
-  <div class="copy wide">
-    <h2>Pocket Sports</h2>
-    <p class="lead">Your phone is the club, the racket, the bat and the ball. Your computer is the screen.</p>
-    <video class="clip" src="shots/pocket.mp4" poster="shots/pocket.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Gameplay: a golf shot, a bowling roll and a tennis rally"></video>
-    <p>Friends scan a code, make a character and swing. It has golf, tennis, pickleball, badminton, table tennis, baseball, bowling, basketball, darts, boxing and archery, on one screen or online.</p>
-    <p>The idea and the design are mine. I tested it on my own phone, which is how I caught the lag and the swings that didn't count. A team of AI agents wrote the code while I decided what to build and what to fix, and I'm still learning how all of it works.</p>
-    <p class="links"><a class="btn" href="https://joshuam0y.github.io/phone-sports/">Play Pocket Sports</a><a href="https://github.com/joshuam0y/phone-sports">Code</a></p>
   </div>
 </section>
 
@@ -140,7 +140,7 @@
   <div class="copy">
     <h2>Getting well-rounded</h2>
     <p class="lead">AI keeps changing what someone in tech needs to be good at. Being good at one thing won't be enough.</p>
-    <p>So I'm learning the new tools as they come, and working on the parts of me that aren't code. Tap each side to fill in the ball.</p>
+    <p>I mostly use Claude Code, and I've tried Codex, Gemini and Grok. I come up with the idea, run AI agents like a team, and decide what's good enough. I also keep working on the parts of me that aren't code. Tap each side to fill in the ball.</p>
     <div class="sides" id="sides" role="group" aria-label="Sides of me"></div>
     <p class="say" id="say" role="status"></p>
   </div>
@@ -191,8 +191,8 @@
   </div>
 </section>
 </main>
-<script src="config.js?v=6"></script>
-<script src="field.js?v=6"></script>
-<script src="main.js?v=6"></script>
+<script src="config.js?v=7"></script>
+<script src="field.js?v=7"></script>
+<script src="main.js?v=7"></script>
 </body>
 </html>
